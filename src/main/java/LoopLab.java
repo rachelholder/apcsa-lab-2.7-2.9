@@ -58,7 +58,15 @@ public class LoopLab
     public static int digitSum(int n)
     {
         // TODO Part 1: peel digits off with % 10 and /= 10 in a while loop
-        return 0;
+        int sum =0;
+       int digit = n;
+        while (n > 0) {
+            digit = n % 10;
+            System.out.println(digit);
+            sum = digit + sum;
+            n /= 10;
+        }
+        return sum;
     }
 
     // ---------------------------------------------------------------
@@ -91,7 +99,10 @@ public class LoopLab
     public static String hiddenPassword(String password)
     {
         // TODO Part 2: add one "*" per character in a for loop
-        return "";
+        String hidden = "";
+        for (int k = 0; k < password.length(); k++)
+            hidden += "*";
+        return(hidden);
     }
 
     // ---------------------------------------------------------------
@@ -121,7 +132,17 @@ public class LoopLab
     public static int countOddDigits(int id)
     {
         // TODO Part 3: count the odd digits with count++ inside an if
-        return 0;
+        int count = 0;
+        while (id > 0)
+        {
+            int digit = id % 10;
+            if (digit % 2 != 0)
+            {
+                count ++;
+            }
+            id = id / 10;
+        }
+        return count;
     }
 
     // ---------------------------------------------------------------
@@ -154,7 +175,17 @@ public class LoopLab
     public static int smallestDigit(int id)
     {
         // TODO Part 4: keep the smallest digit seen so far
-        return 0;
+        int minVal = 10;
+        while (id > 0);
+        {
+            int digit = id % 10;
+            if (digit < minVal)
+            {
+                minVal = digit;
+            }
+            id /=10;
+        }
+        return minVal;
     }
 
     // ---------------------------------------------------------------
@@ -197,7 +228,21 @@ public class LoopLab
     public static int checkTotal(int id)
     {
         // TODO Part 5: the check-digit loop from AccountSetup lines 38-55
-        return 0;
+        int sum =0;
+        int position = 0;
+        while (id > 0) {
+            int digit = id % 10;
+            if (position % 2 == 0) {
+                sum += 2 * digit;
+            } else {
+                sum += digit;
+            }
+            id /= 10;
+            position ++;
+        }
+        return sum;
+    
+    
     }
 
     // ---------------------------------------------------------------
@@ -225,7 +270,8 @@ public class LoopLab
     public static boolean isValidId(int id)
     {
         // TODO Part 6: six digits AND a total divisible by 10
-        return false;
+        
+
     }
 
     // ---------------------------------------------------------------
