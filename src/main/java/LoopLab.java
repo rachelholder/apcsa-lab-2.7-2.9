@@ -176,7 +176,7 @@ public class LoopLab
     {
         // TODO Part 4: keep the smallest digit seen so far
         int minVal = 10;
-        while (id > 0);
+        while (id > 0)
         {
             int digit = id % 10;
             if (digit < minVal)
@@ -270,7 +270,8 @@ public class LoopLab
     public static boolean isValidId(int id)
     {
         // TODO Part 6: six digits AND a total divisible by 10
-        
+        boolean validId = id >= 100000 && id <= 999999 && checkTotal(id) % 10 == 0;
+        return validId;
 
     }
 
