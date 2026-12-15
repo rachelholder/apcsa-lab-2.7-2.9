@@ -229,11 +229,15 @@ public class LoopLab
     {
         // TODO Part 5: the check-digit loop from AccountSetup lines 38-55
         int sum =0;
-        int position = 0;
+        int position = 1;
         while (id > 0) {
             int digit = id % 10;
             if (position % 2 == 0) {
-                sum += 2 * digit;
+                digit *= 2;
+                if (digit > 9) {
+                    digit -= 9;
+                }
+                sum += digit;
             } else {
                 sum += digit;
             }
